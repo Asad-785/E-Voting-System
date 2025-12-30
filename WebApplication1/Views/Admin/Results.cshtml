@@ -1,0 +1,38 @@
+﻿@model IEnumerable<EVotingSystem.Models.Candidate>
+
+@{
+    ViewData["Title"] = "Election Results";
+    var totalVotes = Model.Sum(c => c.VoteCount);
+}
+
+<div class="admin-container">
+    <div class="container">
+        <div class="admin-header">
+            <h1>Election Results</h1>
+            <p>Total Votes Cast: <strong>@totalVotes</strong></p>
+        </div>
+
+        <div class="results-container">
+            @foreach (var candidate in Model)
+            {
+                var percentage = totalVotes > 0 ? (candidate.VoteCount * 100.0 / totalVotes) : 0;
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="result-candidate-info">
+                            <h3>@candidate.Name</h3>
+                            <p>@candidate.Party</p>
+                        </div>
+                        <div class="result-votes">
+                            <span class="vote-number">@candidate.VoteCount</span>
+                            <span class="vote-label">votes</span>
+                        </div>
+                    </div>
+                    <div class="result-bar-container">
+                        <div class="result-bar" style="width: @percentage.ToString("F1")%"></div>
+                    </div>
+                    <div class="result-percentage">@percentage.ToString("F1")%</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

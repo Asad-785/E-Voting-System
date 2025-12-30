@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Secure & Transparent E-Voting</h1>
+            <p class="hero-subtitle">Exercise your democratic right with our secure online voting platform</p>
+            <div class="hero-buttons">
+                <a asp-controller="Account" asp-action="Register" class="btn btn-large btn-primary">Get Started</a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-large btn-outline">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Our Platform?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Authentication</h3>
+                <p>CNIC-based verification ensures only eligible voters can participate</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>One Person, One Vote</h3>
+                <p>Each voter can cast only one vote, ensuring fair elections</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Real-time Results</h3>
+                <p>Instant vote counting and transparent result display</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Easy Access</h3>
+                <p>Vote from anywhere at any time during the election period</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <div class="container">
+        <h2>Ready to Make Your Voice Heard?</h2>
+        <p>Register now and participate in the democratic process</p>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-large btn-white">Register Now</a>
+    </div>
+</div>

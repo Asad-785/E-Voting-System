@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Thank You";
+}
+
+<div class="thankyou-container">
+    <div class="thankyou-card">
+        <div class="success-icon">✓</div>
+        <h1>Thank You for Voting!</h1>
+        <p>Your vote has been recorded successfully.</p>
+        <p class="thankyou-message">
+            Your participation in the democratic process is highly valued.
+            The results will be announced after the voting period ends.
+        </p>
+        <a asp-controller="Account" asp-action="Logout" class="btn btn-primary">Logout</a>
+    </div>
+</div>

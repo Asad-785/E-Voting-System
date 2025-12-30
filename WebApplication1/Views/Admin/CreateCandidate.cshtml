@@ -1,0 +1,56 @@
+﻿@model EVotingSystem.Models.Candidate
+
+@{
+    ViewData["Title"] = "Create Candidate";
+}
+
+<div class="admin-container">
+    <div class="container">
+        <div class="admin-header">
+            <h1>Add New Candidate</h1>
+            <a asp-action="ManageCandidates" class="btn btn-secondary">Back to Candidates</a>
+        </div>
+
+        <div class="form-container">
+            <form asp-action="CreateCandidate" method="post" class="admin-form">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="Name">Candidate Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter candidate name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Party">Party Name</label>
+                    <input asp-for="Party" class="form-control" placeholder="Enter party name" />
+                    <span asp-validation-for="Party" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter candidate description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ImageUrl">Image URL</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input asp-for="IsActive" type="checkbox" checked /> Active
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">Create Candidate</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

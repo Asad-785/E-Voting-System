@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - E-Voting System</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <span class="brand-icon">🗳️</span>
+                E-Voting System
+            </a>
+            <ul class="navbar-menu">
+                @if (Context.Session.GetString("UserRole") == "Admin")
+                {
+                    <li><a asp-controller="Admin" asp-action="Dashboard">Dashboard</a></li>
+                    <li><a asp-controller="Admin" asp-action="ManageUsers">Users</a></li>
+                    <li><a asp-controller="Admin" asp-action="ManageCandidates">Candidates</a></li>
+                    <li><a asp-controller="Admin" asp-action="Results">Results</a></li>
+                    <li class="user-info">
+                        <span>@Context.Session.GetString("AdminName")</span>
+                        <a asp-controller="Account" asp-action="Logout" class="btn-logout">Logout</a>
+                    </li>
+                }
+                else if (Context.Session.GetString("UserRole") == "User")
+                {
+                    <li><a asp-controller="Vote" asp-action="Index">Vote</a></li>
+                    <li class="user-info">
+                        <span>@Context.Session.GetString("UserName")</span>
+                        <a asp-controller="Account" asp-action="Logout" class="btn-logout">Logout</a>
+                    </li>
+                }
+                else
+                {
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Home" asp-action="About">About</a></li>
+                    <li><a asp-controller="Account" asp-action="Login" class="btn-primary">Login</a></li>
+                    <li><a asp-controller="Account" asp-action="Register" class="btn-secondary">Register</a></li>
+                }
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">
+                @TempData["Error"]
+            </div>
+        }
+        @if (TempData["Info"] != null)
+        {
+            <div class="alert alert-info">
+                @TempData["Info"]
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 E-Voting System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

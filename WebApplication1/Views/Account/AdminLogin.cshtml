@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="auth-container">
+    <div class="auth-card admin-card">
+        <div class="auth-header">
+            <h2>Admin Portal</h2>
+            <p>Administrative access only</p>
+        </div>
+
+        <form asp-action="AdminLogin" method="post" class="auth-form">
+            <div class="form-group">
+                <label for="Username">Username</label>
+                <input type="text" name="Username" class="form-control" placeholder="Enter username" required />
+            </div>
+
+            <div class="form-group">
+                <label for="Password">Password</label>
+                <input type="password" name="Password" class="form-control" placeholder="Enter password" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Admin Login</button>
+
+            <div class="auth-footer">
+                <p><a asp-action="Login">Back to User Login</a></p>
+            </div>
+        </form>
+    </div>
+</div>

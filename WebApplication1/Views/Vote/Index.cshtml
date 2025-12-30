@@ -1,0 +1,45 @@
+﻿@model IEnumerable<EVotingSystem.Models.Candidate>
+
+@{
+    ViewData["Title"] = "Cast Your Vote";
+}
+
+<div class="vote-container">
+    <div class="container">
+        <div class="vote-header">
+            <h1>Cast Your Vote</h1>
+            <p>Select one candidate to vote for</p>
+        </div>
+
+        <div class="candidates-grid">
+            @foreach (var candidate in Model)
+            {
+                <div class="candidate-card">
+                    <div class="candidate-image">
+                        @if (!string.IsNullOrEmpty(candidate.ImageUrl))
+                        {
+                            <img src="@candidate.ImageUrl" alt="@candidate.Name" />
+                        }
+                        else
+                        {
+                            <div class="candidate-placeholder">
+                                <span>@candidate.Name.Substring(0, 1)</span>
+                            </div>
+                        }
+                    </div>
+                    <div class="candidate-info">
+                        <h3>@candidate.Name</h3>
+                        <p class="candidate-party">@candidate.Party</p>
+                        <p class="candidate-description">@candidate.Description</p>
+                    </div>
+                    <form asp-action="CastVote" method="post" class="vote-form">
+                        <input type="hidden" name="candidateId" value="@candidate.Id" />
+                        <button type="submit" class="btn btn-vote" onclick="return confirm('Are you sure you want to vote for @candidate.Name?')">
+                            Vote for @candidate.Name
+                        </button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>

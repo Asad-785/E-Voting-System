@@ -1,0 +1,215 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<style>
+    .about-section {
+        padding: 60px 0;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .about-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #1a1a1a;
+    }
+
+    .about-header p {
+        font-size: 1.2rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .about-content {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .about-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    .about-card h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+    }
+
+    .about-card p {
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .features-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .features-list li {
+        padding: 12px 0 12px 35px;
+        position: relative;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .features-list li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #667eea;
+        font-weight: bold;
+        font-size: 1.2rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin: 40px 0;
+    }
+
+    .stat-box {
+        text-align: center;
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 12px;
+    }
+
+    .stat-box h3 {
+        font-size: 2.5rem;
+        margin: 0 0 10px 0;
+    }
+
+    .stat-box p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    .mission-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 50px;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .mission-section h2 {
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .mission-section p {
+        color: white;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .cta-button {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 15px 40px;
+        background: white;
+        color: #667eea;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+</style>
+
+<div class="about-section">
+    <div class="container">
+        <div class="about-header">
+            <h1>About E-Voting System</h1>
+            <p>Empowering democracy through secure, transparent, and accessible digital voting</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-card">
+                <h2>🗳️ What We Do</h2>
+                <p>
+                    Our E-Voting System provides a secure, transparent, and user-friendly platform for conducting
+                    electronic elections. We bridge the gap between traditional voting methods and modern technology,
+                    making the democratic process more accessible to everyone.
+                </p>
+                <p>
+                    Built with cutting-edge security features and designed with user experience in mind, our platform
+                    ensures that every vote counts and every voice is heard.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h2>🎯 Our Mission</h2>
+                <p>
+                    To revolutionize the voting process by providing a secure, efficient, and transparent platform
+                    that makes participation in democracy easier and more accessible for all eligible voters.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h2>✨ Key Features</h2>
+                <ul class="features-list">
+                    <li><strong>CNIC-Based Authentication:</strong> Secure voter verification using national identity cards</li>
+                    <li><strong>One Person, One Vote:</strong> Advanced system to prevent duplicate voting</li>
+                    <li><strong>Real-Time Results:</strong> Instant vote counting and transparent result display</li>
+                    <li><strong>User-Friendly Interface:</strong> Easy-to-use design for all age groups</li>
+                    <li><strong>24/7 Accessibility:</strong> Vote from anywhere, at any time during the election period</li>
+                    <li><strong>Data Security:</strong> Bank-level encryption to protect voter information</li>
+                    <li><strong>Admin Dashboard:</strong> Comprehensive tools for election management</li>
+                    <li><strong>Audit Trail:</strong> Complete transparency and accountability</li>
+                </ul>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>100%</h3>
+                    <p>Secure</p>
+                </div>
+                <div class="stat-box">
+                    <h3>24/7</h3>
+                    <p>Available</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Fast</h3>
+                    <p>Results</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Easy</h3>
+                    <p>To Use</p>
+                </div>
+            </div>
+
+            <div class="mission-section">
+                <h2>🌟 Why Choose Us?</h2>
+                <p>
+                    We believe that voting should be simple, secure, and accessible to everyone.
+                    Our platform combines the latest in security technology with an intuitive user experience
+                    to ensure that every eligible voter can participate in the democratic process with confidence.
+                </p>
+                <p>
+                    Join thousands of users who trust our platform for fair and transparent elections.
+                </p>
+                <a asp-controller="Account" asp-action="Register" class="cta-button">
+                    Get Started Today
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
